@@ -41,7 +41,13 @@ function needLogin(code: string, error: FetcherError): boolean;
 
 ### ignore
 
-`ignore` 用以忽略某个或某些接口：
+`ignore` 用以忽略某个或某些接口，支持字符串（与 `config.url` 全等比较）和正则（对 `config.url` 做匹配），可传单个值或数组：
+
+```ts
+ignore: '/api/ignore-me' // 字符串，全等匹配
+ignore: /\/api\/ignore-/ // 正则，匹配 URL
+ignore: ['/api/others', /\/ignore-me$/] // 混合数组
+```
 
 ### doLogin
 

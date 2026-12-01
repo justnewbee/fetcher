@@ -228,6 +228,84 @@ describe('fetcherInterceptorLogin', () => {
     expect(doLogin).toHaveBeenCalledTimes(1);
   });
   
+  test('will not doLogin when url is ignored by regexp', async () => {
+    const fetcherWithIgnore = factory(fetcherAdapterWeb);
+    
+    fetcherWithIgnore.interceptResponse(result => {
+      if (loggedIn) {
+        return (result as IResult).data;
+      }
+      
+      const err: FetcherError = new Error('Please login');
+      
+      err.name = FetcherErrorName.BIZ;
+      err.code = CODE_NEED_LOGIN;
+      
+      throw err;
+    });
+    
+    interceptLogin(fetcherWithIgnore, {
+      needLogin,
+      ignore: /\/api\/error\//,
+      doLogin
+    });
+    
+    expect(await fetcherWithIgnore.get(API_URL_NEED_LOGIN).catch((err: unknown) => (err as FetcherError).name)).toBe(FetcherErrorName.LOGIN_IGNORED);
+    expect(doLogin).toHaveBeenCalledTimes(0);
+  });
+  
+  test('will not doLogin when url is ignored by array with regexp', async () => {
+    const fetcherWithIgnore = factory(fetcherAdapterWeb);
+    
+    fetcherWithIgnore.interceptResponse(result => {
+      if (loggedIn) {
+        return (result as IResult).data;
+      }
+      
+      const err: FetcherError = new Error('Please login');
+      
+      err.name = FetcherErrorName.BIZ;
+      err.code = CODE_NEED_LOGIN;
+      
+      throw err;
+    });
+    
+    interceptLogin(fetcherWithIgnore, {
+      needLogin,
+      ignore: ['/api/others', /\/need-login$/],
+      doLogin
+    });
+    
+    expect(await fetcherWithIgnore.get(API_URL_NEED_LOGIN).catch((err: unknown) => (err as FetcherError).name)).toBe(FetcherErrorName.LOGIN_IGNORED);
+    expect(doLogin).toHaveBeenCalledTimes(0);
+  });
+  
+  test('will doLogin when url is not matched by regexp ignore', async () => {
+    const fetcherWithIgnore = factory(fetcherAdapterWeb);
+    
+    fetcherWithIgnore.interceptResponse(result => {
+      if (loggedIn) {
+        return (result as IResult).data;
+      }
+      
+      const err: FetcherError = new Error('Please login');
+      
+      err.name = FetcherErrorName.BIZ;
+      err.code = CODE_NEED_LOGIN;
+      
+      throw err;
+    });
+    
+    interceptLogin(fetcherWithIgnore, {
+      needLogin,
+      ignore: /\/api\/others\//,
+      doLogin
+    });
+    
+    expect(await fetcherWithIgnore.get(API_URL_NEED_LOGIN)).toBe('logged');
+    expect(doLogin).toHaveBeenCalledTimes(1);
+  });
+  
   test('error with no code will not doLogin', async () => {
     expect(await fetcher.get(API_URL_NO_CODE).catch((err: unknown) => (err as FetcherError).name)).toBe(FetcherErrorName.BIZ);
     expect(await fetcher.get(API_URL_NO_CODE).catch((err: unknown) => (err as FetcherError).code)).toBeUndefined();
