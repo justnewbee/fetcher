@@ -1,6 +1,6 @@
 {
   "name": "@fetchx/fetcher-core",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "description": "Fetcher core without actual network transport.",
   "keywords": [],
   "license": "MIT",
