@@ -8,7 +8,7 @@ type TAnyFunction = (...args: any[]) => any;
 /**
  * A single call recorded by a spy.
  */
-export interface ISpyCall<T extends TAnyFunction> {
+interface ISpyCall<T extends TAnyFunction> {
   readonly arguments: Parameters<T>;
   readonly this: unknown;
   readonly type: 'return' | 'throw' | 'incomplete';

@@ -29,13 +29,13 @@
     "@babel/preset-typescript": "^7.29.7",
     "@fetchx/fetcher-adapter-web": "workspace:^",
     "@kcuf/ts-config": "^0.2.0",
-    "@types/lodash": "^4.17.27",
-    "@vitest/coverage-v8": "^5.1.1",
+    "@types/lodash": "^4.17.28",
+    "@vitest/coverage-v8": "^5.1.2",
     "fetch-mock": "^12.6.0",
     "jsdom": "^31.0.1",
     "rimraf": "^6.1.4",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "@babel/runtime": ">=7.0.0"

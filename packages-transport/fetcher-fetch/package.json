@@ -28,13 +28,13 @@
     "@babel/preset-env": "^7.29.7",
     "@babel/preset-typescript": "^7.29.7",
     "@chromatic-com/storybook": "^5.6.0",
-    "@kcuf/demo-rc": "^0.7.3",
+    "@kcuf/demo-rc": "^0.7.4",
     "@kcuf/ts-config": "^0.2.0",
     "@storybook/addon-docs": "^10.6.9",
     "@storybook/addon-links": "^10.6.9",
     "@storybook/react-vite": "^10.6.9",
-    "@types/react": "^19.3.1",
-    "@vitest/coverage-v8": "^5.1.1",
+    "@types/react": "^19.3.3",
+    "@vitest/coverage-v8": "^5.1.2",
     "fetch-mock": "^12.6.0",
     "jsdom": "^31.0.1",
     "react": "^19.3.1",
@@ -42,15 +42,13 @@
     "storybook": "^10.6.9",
     "styled-components": "^6.7.0",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "@babel/runtime": ">=7.0.0"
   },
   "dependencies": {
-    "@fetchx/fetcher-helper": "workspace:^",
-    "@kcuf/sandbox-escape": "^0.0.1",
-    "unfetch": "^4.2.0"
+    "@fetchx/fetcher-helper": "workspace:^"
   },
   "scripts": {
     "start": "storybook dev -p 6006",

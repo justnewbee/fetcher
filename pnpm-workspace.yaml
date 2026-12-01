@@ -8,4 +8,5 @@ allowBuilds:
   esbuild: false
   nx: false
   unrs-resolver: false
+disallowWorkspaceCycles: true
 minimumReleaseAge: 10

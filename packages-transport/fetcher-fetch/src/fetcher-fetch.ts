@@ -9,7 +9,6 @@ import {
   IFetchOptions
 } from './types';
 import {
-  getFetch,
   createErrorTimeout,
   createErrorNetwork
 } from './util';
@@ -45,7 +44,7 @@ export default function fetcherFetch(url: string, options: IFetchOptions = {}): 
     ...fetchOptions
   } = options;
   
-  const fetch = getFetch();
+  // 🚨 注意：使用 iframe about:blank 做 Sandbox 的时候可能 referrer 会空
   const promise = fetch(url, fetchOptions as RequestInit).catch((err: unknown) => {
     const error = err as Error;
     
