@@ -1,6 +1,6 @@
 {
   "name": "@fetchx/fetcher-interceptor-biz",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "description": "Fetcher interceptor to extract biz data and throw error.",
   "keywords": [],
   "license": "MIT",
